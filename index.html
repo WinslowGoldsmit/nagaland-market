@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nagaland Market</title>
+<style>
+  :root{--bg:#1a1b2e;--bg2:#22243a;--bg3:#2a2d47;--pink:#ff4d8d;--green:#00e5a0;--yellow:#ffd700;--blue:#4da6ff;--orange:#ff8c42;--purple:#c084fc;--white:#e8e8f0;--muted:#7a7d9c;--border:#2e3058}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;overflow-x:hidden}
+  .page{display:none;min-height:100vh;padding-bottom:80px}.page.active{display:block}
+  #loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px}
+  #loading .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--pink);border-radius:50%;animation:spin 0.8s linear infinite}
+  #loading p{color:var(--muted);font-size:13px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #error-box{display:none;margin:40px 20px;background:rgba(255,77,141,0.1);border:1px solid var(--pink);border-radius:14px;padding:20px;text-align:center}
+  #error-box h3{color:var(--pink);margin-bottom:8px}#error-box p{color:var(--muted);font-size:13px;line-height:1.6}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(26,27,46,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .topbar-title{font-size:15px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .back-btn{background:var(--bg3);border:none;color:var(--white);padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+  .site-header{background:linear-gradient(135deg,#1a1b2e 0%,#16213e 50%,#0f3460 100%);padding:24px 16px 16px;text-align:center;border-bottom:2px solid var(--pink);position:relative;overflow:hidden}
+  .site-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,77,141,0.15) 0%,transparent 70%)}
+  .site-logo{font-size:28px;margin-bottom:4px}.site-title{font-size:22px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .site-subtitle{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+  .day-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--green);border-radius:20px;padding:4px 12px;margin-top:10px;font-size:12px;color:var(--green);font-weight:600}
+  .day-badge .dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+  .section-label{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+  .section-label h2{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted)}.section-label span{font-size:11px;color:var(--muted)}
+  .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+  .family-card{border-radius:14px;padding:14px 12px;border:1px solid transparent;cursor:pointer;transition:transform 0.15s;position:relative;overflow:hidden}
+  .family-card:active{transform:scale(0.97)}
+  .family-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 60%);border-radius:14px}
+  .fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.fc-emoji{font-size:24px}.fc-rank{font-size:13px;font-weight:700}
+  .fc-name{font-size:12px;font-weight:700;color:var(--white);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fc-district{font-size:10px;color:rgba(255,255,255,0.5);margin-bottom:10px}.fc-score{font-size:28px;font-weight:800;line-height:1}.fc-label{font-size:10px;opacity:0.6;margin-top:2px}
+  .progress-wrap{padding:12px 16px 4px}.progress-bar-bg{background:var(--bg3);border-radius:6px;height:6px;overflow:hidden}
+  .progress-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width 0.5s ease}
+  .progress-label{display:flex;justify-content:space-between;margin-top:4px}.progress-label span{font-size:10px;color:var(--muted)}
+  .days-list{padding:0 12px;display:flex;flex-direction:column;gap:8px}
+  .day-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:transform 0.15s;position:relative;overflow:hidden}
+  .day-card:active{transform:scale(0.98)}.day-card.today{border-color:var(--yellow);background:linear-gradient(135deg,#2a2d1a 0%,#22243a 100%);box-shadow:0 0 20px rgba(255,215,0,0.15)}
+  .day-card.today::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,215,0,0.05) 0%,transparent 60%)}
+  .day-card.locked{opacity:0.4;cursor:default}.day-card.locked:active{transform:none}
+  .dc-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}.dc-num{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--bg3);color:var(--muted);white-space:nowrap}
+  .day-card.today .dc-num{background:var(--yellow);color:#000}.dc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .badge-pill{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid;white-space:nowrap}
+  .badge-today{background:rgba(255,215,0,0.15);color:var(--yellow);border-color:var(--yellow)}.badge-done{background:rgba(0,229,160,0.1);color:var(--green);border-color:var(--green)}
+  .badge-locked{background:rgba(122,125,156,0.1);color:var(--muted);border-color:var(--border)}.badge-unlock{background:rgba(77,166,255,0.1);color:var(--blue);border-color:var(--blue)}
+  .dc-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px}.day-card.today .dc-title{color:var(--yellow)}
+  .dc-preview{font-size:12px;color:var(--muted);line-height:1.4}.day-card.today .dc-preview{color:rgba(232,232,240,0.7)}
+  .dc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.dc-concept{font-size:10px;color:var(--blue);font-weight:600}.dc-arrow{font-size:12px;color:var(--muted)}.day-card.today .dc-arrow{color:var(--yellow)}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(26,27,46,0.97);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex}
+  .nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;cursor:pointer;border:none;background:none;color:var(--muted);font-size:10px;font-weight:600;transition:color 0.15s}
+  .nav-btn .nav-icon{font-size:20px}.nav-btn.active{color:var(--pink)}.nav-btn.active .nav-icon{filter:drop-shadow(0 0 6px var(--pink))}
+  .family-hero{padding:24px 16px 20px;text-align:center;border-bottom:1px solid var(--border)}.family-hero-emoji{font-size:56px;margin-bottom:8px}
+  .family-hero-name{font-size:22px;font-weight:800;margin-bottom:4px}.family-hero-district{display:inline-block;font-size:11px;padding:3px 10px;border-radius:10px;border:1px solid;margin-bottom:16px;font-weight:600}
+  .family-score-big{font-size:52px;font-weight:800;line-height:1}.family-score-label{font-size:12px;color:var(--muted);margin-top:4px}
+  .members-list{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+  .member-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+  .member-role-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;white-space:nowrap}
+  .member-name{font-size:14px;font-weight:600;color:var(--white)}.member-role-label{font-size:11px;color:var(--muted);margin-top:1px}
+  .score-history{padding:0 16px}.hc-table{width:100%;border-collapse:collapse}
+  .hc-table td{padding:8px 4px;font-size:12px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .score-change.pos{color:var(--green)}.score-change.neg{color:var(--pink)}.score-total{color:var(--yellow)!important}
+  .day-hero{background:linear-gradient(135deg,#16213e 0%,#1a1b2e 100%);padding:24px 16px 20px;border-bottom:1px solid var(--border)}
+  .day-num-big{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--muted);margin-bottom:4px}.day-title-big{font-size:24px;font-weight:800;color:var(--yellow);margin-bottom:12px;line-height:1.2}
+  .day-concept-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(77,166,255,0.1);border:1px solid var(--blue);border-radius:10px;padding:4px 12px;font-size:11px;font-weight:600;color:var(--blue)}
+  .unlock-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,160,0.1);border:1px solid var(--green);border-radius:10px;padding:4px 12px;font-size:11px;font-weight:600;color:var(--green);margin-top:8px}
+  .content-block{margin:0 16px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .content-block-header{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:12px}
+  .content-block p{font-size:14px;color:var(--white);line-height:1.7}
+  .problem-box{margin:0 16px 12px;background:linear-gradient(135deg,rgba(255,215,0,0.05),rgba(255,140,66,0.05));border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:16px}
+  .problem-text{font-size:15px;color:var(--white);line-height:1.7;font-weight:500}
+  .problem-hint{font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,215,0,0.15)}
+  .teaser-box{margin:0 16px 12px;background:linear-gradient(135deg,rgba(192,132,252,0.08),rgba(77,166,255,0.05));border:1px solid rgba(192,132,252,0.3);border-radius:14px;padding:16px;text-align:center}
+  .teaser-label{font-size:10px;letter-spacing:2px;color:var(--purple);font-weight:700;margin-bottom:8px}
+  .teaser-text{font-size:14px;color:var(--white);font-style:italic;line-height:1.6}
+  .rules-content{padding:0 16px}.rule-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+  .rule-card h3{font-size:13px;font-weight:700;margin-bottom:8px}.rule-card p{font-size:13px;color:rgba(232,232,240,0.75);line-height:1.6}
+  .spacer{height:16px}
+</style>
+</head>
+<body>
+<div id="loading"><div class="spinner"></div><p>Loading the Nagaland Market...</p></div>
+<div id="error-box"><h3>Could not load game data</h3><p>Make sure <strong>content.json</strong> is uploaded to your GitHub repository in the same folder as index.html.</p></div>
+
+<div id="page-home" class="page">
+  <div class="site-header">
+    <div class="site-logo">🏪</div>
+    <div class="site-title" id="site-title">THE NAGALAND MARKET</div>
+    <div class="site-subtitle" id="site-subtitle">CLASS 8 · COMPARING QUANTITIES · NCERT</div>
+    <div class="day-badge"><span class="dot"></span><span id="live-day-label">LOADING...</span></div>
+  </div>
+  <div class="section-label"><h2>🏆 HAAT BOARD</h2><span id="board-date"></span></div>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span id="progress-text"></span><span id="progress-pct"></span></div>
+  </div>
+  <div class="section-label"><h2>📅 GAME DAYS</h2><span id="days-complete-label"></span></div>
+  <div class="days-list" id="days-list"></div>
+  <div class="spacer"></div>
+</div>
+
+<div id="page-family" class="page">
+  <div class="topbar"><button class="back-btn" onclick="goHome()">← Back</button><div class="topbar-title" id="family-topbar-title">Family</div></div>
+  <div class="family-hero" id="family-hero"></div>
+  <div class="section-label"><h2>👥 MEMBERS &amp; ROLES</h2></div>
+  <div class="members-list" id="members-list"></div>
+  <div class="section-label"><h2>📊 SCORE HISTORY</h2></div>
+  <div class="score-history" id="score-history"></div>
+  <div class="spacer"></div>
+</div>
+
+<div id="page-day" class="page">
+  <div class="topbar"><button class="back-btn" onclick="goHome()">← Back</button><div class="topbar-title" id="day-topbar-title">Day</div></div>
+  <div id="day-content"></div>
+  <div class="spacer"></div>
+</div>
+
+<div id="page-rules" class="page">
+  <div class="topbar"><button class="back-btn" onclick="goHome()">← Back</button><div class="topbar-title">Rules &amp; Roles</div></div>
+  <div class="spacer"></div>
+  <div class="rules-content" id="rules-content"></div>
+  <div class="spacer"></div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="goHome()"><span class="nav-icon">🏠</span>Home</button>
+  <button class="nav-btn" id="nav-days" onclick="goHome();setTimeout(()=>document.getElementById('days-list').scrollIntoView({behavior:'smooth'}),150)"><span class="nav-icon">📅</span>Days</button>
+  <button class="nav-btn" id="nav-rules" onclick="showRules()"><span class="nav-icon">📖</span>Rules</button>
+</nav>
+
+<script>
+let GAME=null;
+async function loadData(){
+  try{
+    const res=await fetch('content.json?v='+Date.now());
+    if(!res.ok)throw new Error('fetch failed');
+    GAME=await res.json();
+    document.getElementById('loading').style.display='none';
+    init();
+  }catch(e){
+    document.getElementById('loading').style.display='none';
+    document.getElementById('error-box').style.display='block';
+  }
+}
+function init(){
+  document.getElementById('site-title').textContent=GAME.game.title.toUpperCase();
+  document.getElementById('site-subtitle').textContent=GAME.game.subtitle.toUpperCase();
+  renderScoreboard();renderProgress();renderDays();showPage('page-home');
+}
+function renderScoreboard(){
+  const ranked=[...GAME.families].sort((a,b)=>b.currentHC-a.currentHC);
+  const icons=['👑','🥈','🥉','4️⃣','5️⃣','6️⃣'];
+  const c=document.getElementById('scoreboard');c.innerHTML='';
+  ranked.forEach((f,i)=>{
+    const el=document.createElement('div');el.className='family-card';
+    el.style.cssText=`background:${f.bgColor};border-color:${f.borderColor};box-shadow:0 4px 20px ${f.bgColor}`;
+    el.innerHTML=`<div class="fc-top"><span class="fc-emoji">${f.emoji}</span><span class="fc-rank" style="color:${f.color}">${icons[i]||''}</span></div>
+    <div class="fc-name">${f.name}</div><div class="fc-district">📍 ${f.district}</div>
+    <div class="fc-score" style="color:${f.color}">${f.currentHC}</div><div class="fc-label">Haat Coins</div>`;
+    el.onclick=()=>showFamily(f.id);c.appendChild(el);
+  });
+}
+function renderProgress(){
+  const total=GAME.days.length,done=GAME.days.filter(d=>d.status==='done').length;
+  const pct=total>0?Math.round((GAME.game.currentDay/total)*100):0;
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-text').textContent=`Day ${GAME.game.currentDay} of ${total}`;
+  document.getElementById('progress-pct').textContent=`${pct}% complete`;
+  document.getElementById('live-day-label').textContent=`DAY ${GAME.game.currentDay} — ACTIVE`;
+  document.getElementById('board-date').textContent=`Updated ${GAME.game.lastUpdated}`;
+  document.getElementById('days-complete-label').textContent=`${done} complete`;
+}
+function renderDays(){
+  const c=document.getElementById('days-list');c.innerHTML='';
+  GAME.days.forEach(d=>{
+    const el=document.createElement('div');
+    let cls='day-card';if(d.status==='today')cls+=' today';if(d.status==='upcoming')cls+=' locked';
+    el.className=cls;
+    let badges='';
+    if(d.status==='today')badges+=`<span class="badge-pill badge-today">● TODAY</span>`;
+    if(d.status==='done')badges+=`<span class="badge-pill badge-done">✓ DONE</span>`;
+    if(d.status==='upcoming')badges+=`<span class="badge-pill badge-locked">🔒 LOCKED</span>`;
+    if(d.status!=='upcoming'&&d.unlock)badges+=`<span class="badge-pill badge-unlock">🔓 ${d.unlock}</span>`;
+    el.innerHTML=`<div class="dc-header"><span class="dc-num">DAY ${d.day}</span><div class="dc-badges">${badges}</div></div>
+    <div class="dc-title">${d.title}</div><div class="dc-preview">${d.preview}</div>
+    <div class="dc-footer"><span class="dc-concept">📐 ${d.concept}</span><span class="dc-arrow">${d.status!=='upcoming'?'▶':'🔒'}</span></div>`;
+    if(d.status!=='upcoming')el.onclick=()=>showDay(d.day);
+    c.appendChild(el);
+  });
+}
+function showFamily(id){
+  const f=GAME.families.find(x=>x.id===id);if(!f)return;
+  document.getElementById('family-topbar-title').textContent=f.name;
+  document.getElementById('family-hero').innerHTML=`<div class="family-hero-emoji">${f.emoji}</div>
+  <div class="family-hero-name" style="color:${f.color}">${f.name}</div>
+  <div class="family-hero-district" style="color:${f.color};border-color:${f.color}">📍 ${f.district}</div>
+  <div class="family-score-big" style="color:${f.color}">${f.currentHC}</div>
+  <div class="family-score-label">Haat Coins</div>`;
+  const rc={Captain:'#ff4d8d',Reader:'#4da6ff',Writer:'#00e5a0',Calculator:'#ffd700',Checker:'#ff8c42',Spy:'#c084fc'};
+  document.getElementById('members-list').innerHTML=f.members.map(m=>{
+    const col=rc[m.role]||'#7a7d9c';
+    return `<div class="member-card"><span class="member-role-badge" style="background:${col}22;color:${col};border:1px solid ${col}44">${m.role}</span>
+    <div><div class="member-name">${m.name}</div><div class="member-role-label">${m.roleDesc}</div></div></div>`;
+  }).join('');
+  const hist=f.scoreHistory&&f.scoreHistory.length
+    ?f.scoreHistory.map(s=>`<tr><td style="color:var(--muted);width:50px">${s.day}</td><td>${s.event}</td>
+    <td class="score-change ${s.change>=0?'pos':'neg'}" style="width:50px;text-align:right">${s.change>=0?'+':''}${s.change}</td>
+    <td class="score-total" style="width:55px;text-align:right">${s.total}</td></tr>`).join('')
+    :`<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:20px">No score history yet</td></tr>`;
+  document.getElementById('score-history').innerHTML=`<table class="hc-table">
+    <tr style="color:var(--muted);font-size:10px;letter-spacing:1px"><td>DAY</td><td>EVENT</td><td style="text-align:right">+/-</td><td style="text-align:right">TOTAL</td></tr>
+    ${hist}</table>`;
+  showPage('page-family');setActiveNav('');
+}
+function showDay(dayNum){
+  const d=GAME.days.find(x=>x.day===dayNum);if(!d||d.status==='upcoming')return;
+  document.getElementById('day-topbar-title').textContent=`Day ${d.day} — ${d.title}`;
+  let html=`<div class="day-hero"><div class="day-num-big">DAY ${d.day} OF ${GAME.days.length}</div>
+  <div class="day-title-big">${d.title}</div><div class="day-concept-tag">📐 ${d.concept}</div><br>
+  ${d.unlock?`<div class="unlock-tag">🔓 ${d.unlock} Unlocked</div>`:''}</div><div class="spacer"></div>`;
+  if(d.story)html+=`<div class="content-block"><div class="content-block-header" style="color:var(--purple)">📖 TODAY'S STORY</div><p>${d.story}</p></div>`;
+  if(d.problem)html+=`<div class="problem-box"><div class="content-block-header" style="color:var(--yellow)">✏️ PRACTICE PROBLEM</div>
+  <div class="problem-text">${d.problem}</div>${d.hint?`<div class="problem-hint">💡 Hint: ${d.hint}</div>`:''}</div>`;
+  if(d.teaser)html+=`<div class="teaser-box"><div class="teaser-label">⚡ COMING TOMORROW</div><div class="teaser-text">"${d.teaser}"</div></div>`;
+  document.getElementById('day-content').innerHTML=html;
+  showPage('page-day');setActiveNav('');
+}
+function showRules(){
+  document.getElementById('rules-content').innerHTML=`
+  <div class="rule-card"><h3 style="color:var(--pink)">🎮 How the Game Works</h3>
+  <p>You are a trading family at the Nagaland Market. Every class you earn Haat Coins (HC) by answering correctly. The family with the most HC at the end wins.</p></div>
+  <div class="rule-card"><h3 style="color:var(--yellow)">💰 Earning HC</h3><table class="hc-table">
+  <tr><td>Correct answer</td><td style="color:var(--green);text-align:right">+2 HC</td></tr>
+  <tr><td>First correct family</td><td style="color:var(--green);text-align:right">+1 HC bonus</td></tr>
+  <tr><td>Winning Haat Quiz</td><td style="color:var(--green);text-align:right">+5 HC</td></tr>
+  <tr><td>Exceptional explanation</td><td style="color:var(--green);text-align:right">+3 HC</td></tr>
+  <tr><td>Catching teacher error</td><td style="color:var(--green);text-align:right">+4 HC</td></tr>
+  <tr><td>Wrong trade calculation</td><td style="color:var(--pink);text-align:right">-2 HC</td></tr></table></div>
+  <div class="rule-card"><h3 style="color:var(--blue)">👥 Family Roles</h3><table class="hc-table">
+  <tr><td style="color:var(--pink)">👑 Captain</td><td>Leads the family, shows answers to teacher</td></tr>
+  <tr><td style="color:var(--blue)">📖 Reader</td><td>Reads questions aloud to the family</td></tr>
+  <tr><td style="color:var(--green)">✏️ Writer</td><td>Fills the worksheet and score card</td></tr>
+  <tr><td style="color:var(--yellow)">🔢 Calculator</td><td>Does the math</td></tr>
+  <tr><td style="color:var(--orange)">✅ Checker</td><td>Verifies answers before submitting</td></tr></table></div>
+  <div class="rule-card"><h3 style="color:var(--green)">📅 Game Phases</h3>
+  <p><span style="color:var(--blue)">Phase I — Learn:</span> Understand percentage. No trading yet.<br><br>
+  <span style="color:var(--orange)">Phase II — Trade:</span> Market opens. Real buying and selling.<br><br>
+  <span style="color:var(--purple)">Phase III — Bank:</span> Village Bank opens. Interest enters the game.</p></div>`;
+  showPage('page-rules');setActiveNav('nav-rules');
+}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function goHome(){showPage('page-home');setActiveNav('nav-home')}
+function setActiveNav(id){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));if(id)document.getElementById(id)?.classList.add('active')}
+loadData();
+</script>
+</body>
+</html>

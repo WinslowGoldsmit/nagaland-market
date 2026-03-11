@@ -1,0 +1,260 @@
+{
+  "game": {
+    "title": "The Nagaland Market",
+    "subtitle": "Class 8 · Comparing Quantities · NCERT",
+    "currentDay": 6,
+    "lastUpdated": "11 Mar 2026"
+  },
+
+  "families": [
+    {
+      "id": "chilli",
+      "name": "Chilli Growers",
+      "district": "Zunheboto",
+      "emoji": "🌶️",
+      "color": "#ff4d8d",
+      "bgColor": "rgba(255,77,141,0.1)",
+      "borderColor": "rgba(255,77,141,0.3)",
+      "currentHC": 87,
+      "members": [
+        { "name": "Student Name", "role": "Captain",    "roleDesc": "Leads the family, shows answers to teacher" },
+        { "name": "Student Name", "role": "Reader",     "roleDesc": "Reads questions aloud to the family" },
+        { "name": "Student Name", "role": "Writer",     "roleDesc": "Fills the worksheet and score card" },
+        { "name": "Student Name", "role": "Calculator", "roleDesc": "Does the math" },
+        { "name": "Student Name", "role": "Checker",    "roleDesc": "Verifies answers before submitting" }
+      ],
+      "scoreHistory": [
+        { "day": "Day 1", "event": "Arrival at Haat",   "change": 4,  "total": 54 },
+        { "day": "Day 2", "event": "Fraction Relay",    "change": 8,  "total": 62 },
+        { "day": "Day 3", "event": "Tax Collector",     "change": 2,  "total": 64 },
+        { "day": "Day 4", "event": "Comparison Scale",  "change": 5,  "total": 69 },
+        { "day": "Day 5", "event": "Haat Quiz",         "change": 8,  "total": 77 },
+        { "day": "Day 6", "event": "Price Surge Bonus", "change": 10, "total": 87 }
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "Fish Sellers",
+      "district": "Wokha",
+      "emoji": "🐟",
+      "color": "#4da6ff",
+      "bgColor": "rgba(77,166,255,0.1)",
+      "borderColor": "rgba(77,166,255,0.3)",
+      "currentHC": 72,
+      "members": [
+        { "name": "Student Name", "role": "Captain",    "roleDesc": "Leads the family, shows answers to teacher" },
+        { "name": "Student Name", "role": "Reader",     "roleDesc": "Reads questions aloud to the family" },
+        { "name": "Student Name", "role": "Writer",     "roleDesc": "Fills the worksheet and score card" },
+        { "name": "Student Name", "role": "Calculator", "roleDesc": "Does the math" },
+        { "name": "Student Name", "role": "Checker",    "roleDesc": "Verifies answers before submitting" }
+      ],
+      "scoreHistory": [
+        { "day": "Day 1", "event": "Arrival at Haat",  "change": 2,  "total": 52 },
+        { "day": "Day 2", "event": "Fraction Relay",   "change": 6,  "total": 58 },
+        { "day": "Day 3", "event": "Tax Collector",    "change": -2, "total": 56 },
+        { "day": "Day 4", "event": "Comparison Scale", "change": 4,  "total": 60 },
+        { "day": "Day 5", "event": "Haat Quiz",        "change": 5,  "total": 65 },
+        { "day": "Day 6", "event": "Price Surge",      "change": 7,  "total": 72 }
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice Farmers",
+      "district": "Tuensang",
+      "emoji": "🌾",
+      "color": "#00e5a0",
+      "bgColor": "rgba(0,229,160,0.1)",
+      "borderColor": "rgba(0,229,160,0.3)",
+      "currentHC": 95,
+      "members": [
+        { "name": "Student Name", "role": "Captain",    "roleDesc": "Leads the family, shows answers to teacher" },
+        { "name": "Student Name", "role": "Reader",     "roleDesc": "Reads questions aloud to the family" },
+        { "name": "Student Name", "role": "Writer",     "roleDesc": "Fills the worksheet and score card" },
+        { "name": "Student Name", "role": "Calculator", "roleDesc": "Does the math" },
+        { "name": "Student Name", "role": "Checker",    "roleDesc": "Verifies answers before submitting" }
+      ],
+      "scoreHistory": [
+        { "day": "Day 1", "event": "Arrival at Haat",  "change": 6,  "total": 56 },
+        { "day": "Day 2", "event": "Fraction Relay",   "change": 8,  "total": 64 },
+        { "day": "Day 3", "event": "Tax Collector",    "change": 4,  "total": 68 },
+        { "day": "Day 4", "event": "Comparison Scale", "change": 5,  "total": 73 },
+        { "day": "Day 5", "event": "Haat Quiz",        "change": 10, "total": 83 },
+        { "day": "Day 6", "event": "Price Surge",      "change": 12, "total": 95 }
+      ]
+    },
+    {
+      "id": "handloom",
+      "name": "Handloom Weavers",
+      "district": "Phek",
+      "emoji": "🧺",
+      "color": "#ff8c42",
+      "bgColor": "rgba(255,140,66,0.1)",
+      "borderColor": "rgba(255,140,66,0.3)",
+      "currentHC": 61,
+      "members": [
+        { "name": "Student Name", "role": "Captain",    "roleDesc": "Leads the family, shows answers to teacher" },
+        { "name": "Student Name", "role": "Reader",     "roleDesc": "Reads questions aloud to the family" },
+        { "name": "Student Name", "role": "Writer",     "roleDesc": "Fills the worksheet and score card" },
+        { "name": "Student Name", "role": "Calculator", "roleDesc": "Does the math" },
+        { "name": "Student Name", "role": "Checker",    "roleDesc": "Verifies answers before submitting" }
+      ],
+      "scoreHistory": [
+        { "day": "Day 1", "event": "Arrival at Haat",  "change": 2,  "total": 52 },
+        { "day": "Day 2", "event": "Fraction Relay",   "change": 4,  "total": 56 },
+        { "day": "Day 3", "event": "Tax Collector",    "change": -2, "total": 54 },
+        { "day": "Day 4", "event": "Comparison Scale", "change": 2,  "total": 56 },
+        { "day": "Day 5", "event": "Haat Quiz",        "change": 3,  "total": 59 },
+        { "day": "Day 6", "event": "Price Surge",      "change": 2,  "total": 61 }
+      ]
+    },
+    {
+      "id": "fruit",
+      "name": "Fruit Sellers",
+      "district": "Mokokchung",
+      "emoji": "🍋",
+      "color": "#c084fc",
+      "bgColor": "rgba(192,132,252,0.1)",
+      "borderColor": "rgba(192,132,252,0.3)",
+      "currentHC": 78,
+      "members": [
+        { "name": "Student Name", "role": "Captain",    "roleDesc": "Leads the family, shows answers to teacher" },
+        { "name": "Student Name", "role": "Reader",     "roleDesc": "Reads questions aloud to the family" },
+        { "name": "Student Name", "role": "Writer",     "roleDesc": "Fills the worksheet and score card" },
+        { "name": "Student Name", "role": "Calculator", "roleDesc": "Does the math" },
+        { "name": "Student Name", "role": "Checker",    "roleDesc": "Verifies answers before submitting" }
+      ],
+      "scoreHistory": [
+        { "day": "Day 1", "event": "Arrival at Haat",  "change": 4, "total": 54 },
+        { "day": "Day 2", "event": "Fraction Relay",   "change": 6, "total": 60 },
+        { "day": "Day 3", "event": "Tax Collector",    "change": 2, "total": 62 },
+        { "day": "Day 4", "event": "Comparison Scale", "change": 5, "total": 67 },
+        { "day": "Day 5", "event": "Haat Quiz",        "change": 5, "total": 72 },
+        { "day": "Day 6", "event": "Price Surge",      "change": 6, "total": 78 }
+      ]
+    },
+    {
+      "id": "timber",
+      "name": "Timber Traders",
+      "district": "Longleng",
+      "emoji": "🪵",
+      "color": "#ffd700",
+      "bgColor": "rgba(255,215,0,0.1)",
+      "borderColor": "rgba(255,215,0,0.3)",
+      "currentHC": 83,
+      "members": [
+        { "name": "Student Name", "role": "Captain",    "roleDesc": "Leads the family, shows answers to teacher" },
+        { "name": "Student Name", "role": "Reader",     "roleDesc": "Reads questions aloud to the family" },
+        { "name": "Student Name", "role": "Writer",     "roleDesc": "Fills the worksheet and score card" },
+        { "name": "Student Name", "role": "Calculator", "roleDesc": "Does the math" },
+        { "name": "Student Name", "role": "Checker",    "roleDesc": "Verifies answers before submitting" }
+      ],
+      "scoreHistory": [
+        { "day": "Day 1", "event": "Arrival at Haat",  "change": 4, "total": 54 },
+        { "day": "Day 2", "event": "Fraction Relay",   "change": 8, "total": 62 },
+        { "day": "Day 3", "event": "Tax Collector",    "change": 4, "total": 66 },
+        { "day": "Day 4", "event": "Comparison Scale", "change": 3, "total": 69 },
+        { "day": "Day 5", "event": "Haat Quiz",        "change": 7, "total": 76 },
+        { "day": "Day 6", "event": "Price Surge",      "change": 7, "total": 83 }
+      ]
+    }
+  ],
+
+  "days": [
+    {
+      "day": 1,
+      "status": "done",
+      "title": "Arrival at the Haat",
+      "concept": "Meaning of Percentage",
+      "unlock": "The Family Ledger",
+      "preview": "The Law of the Hundred is announced. Every trader must learn the language of per hundred.",
+      "story": "You have arrived at the great Nagaland Market. Every stall, every price, every tax in this market follows one rule — the Law of the Hundred. Nothing is counted in twos or fives here. Everything is counted out of hundred. Welcome, traders.",
+      "problem": "A fish seller from Wokha says he sold 73 fish today. Another says she sold 47 fish. Who had a better day — and how do you know? What information are you missing?",
+      "hint": "Think about what the total number of fish each seller started with might tell you.",
+      "teaser": "Tomorrow a merchant arrives from Kohima. He speaks only in fractions. Your family must translate — or lose the deal."
+    },
+    {
+      "day": 2,
+      "status": "done",
+      "title": "The Fraction Merchant",
+      "concept": "Fraction to Percentage",
+      "unlock": "Translator Badge",
+      "preview": "A merchant from Kohima speaks only in fractions. Translate his language or lose the deal.",
+      "story": "A wealthy merchant arrives at the Haat gates. He holds up a cloth and says — I want three-quarters of my payment now. The Haat speaks in hundreds. Your family must translate his fractions into percentages before the deal is lost.",
+      "problem": "Convert these to percentages: (a) 3/4  (b) 2/5  (c) 7/10  (d) 1/8  (e) 0.65  (f) 0.09",
+      "hint": "To convert a fraction to percent, multiply by 100. To convert decimal to percent, multiply by 100.",
+      "teaser": "Tomorrow the Tax Collector visits every stall. She takes exactly 20% of your goods. Be ready."
+    },
+    {
+      "day": 3,
+      "status": "done",
+      "title": "The Tax Collector",
+      "concept": "Percentage of a Quantity",
+      "unlock": "Tax Calculation",
+      "preview": "The Tax Collector visits. Pay 20% tax on your goods — or face a fine.",
+      "story": "She walks through the market slowly, stopping at every stall. The Tax Collector collects exactly 20% of every family's declared goods value. There is no bargaining. Calculate correctly — or pay double.",
+      "problem": "Your family declares goods worth 350 HC. The Tax Collector takes 20%. How much do you pay?",
+      "hint": "Percentage of a quantity = (percentage divided by 100) multiplied by quantity",
+      "teaser": "Tomorrow two families will argue about who has more stock. The Comparison Scale will settle it."
+    },
+    {
+      "day": 4,
+      "status": "done",
+      "title": "The Comparison Scale",
+      "concept": "One Quantity as % of Another",
+      "unlock": "The Comparison Scale",
+      "preview": "Two rival families argue — who has more stock, relatively? The Comparison Scale settles it.",
+      "story": "The Chilli Growers claim they have more stock than the Rice Farmers. The Rice Farmers disagree. The elders bring out the Comparison Scale — a method to express any quantity as a percentage of another.",
+      "problem": "The Chilli Growers have 240 bundles. The Rice Farmers have 180 sacks. Total market stock is 800 units. Express each family's stock as a percentage of the total.",
+      "hint": "To express A as percentage of B: (A divided by B) multiplied by 100",
+      "teaser": "Tomorrow is the First Haat Quiz. All six families compete. The winner earns 5 bonus HC."
+    },
+    {
+      "day": 5,
+      "status": "done",
+      "title": "The First Haat Quiz",
+      "concept": "Word Problems on % Comparison",
+      "unlock": "Haat Quiz Event",
+      "preview": "First big competition! All six families compete in the Grand Haat Quiz.",
+      "story": "The drumbeat sounds across the market. The Haat Master announces — today is the First Haat Quiz. Five questions. The family with the most correct answers wins 5 bonus HC.",
+      "problem": "Practice: A trader had 120 apples. He sold 90. What percentage is unsold? Another trader bought goods for 200 HC and sold for 250 HC. What is the percentage gain?",
+      "hint": "Unsold % = (unsold divided by total) x 100. Gain % = (gain divided by CP) x 100",
+      "teaser": "Tomorrow the news arrives — a drought has hit Zunheboto. Chilli prices will surge."
+    },
+    {
+      "day": 6,
+      "status": "today",
+      "title": "Price Surge — Drought Hits!",
+      "concept": "Percentage Increase",
+      "unlock": "Price Surge Event",
+      "preview": "The drought hits Zunheboto! Chilli prices surge 30%. Calculate your new stock value.",
+      "story": "News reaches the Nagaland Market like fire. A drought has struck Zunheboto. The chilli harvest has failed. Supplies are low. Prices are rising. The Chilli Growers celebrate — their stock is suddenly worth 30% more.",
+      "problem": "The Chilli Growers stock was worth 200 HC yesterday. Today prices surge 30%. What is their new stock value? Your family's stock was worth 150 HC. Prices rise by 15%. What is your new value?",
+      "hint": "New value = Original x (1 + percentage/100). Or find the increase amount first, then add to original.",
+      "teaser": "Tomorrow floods hit Tuensang. Rice prices will crash. Not every day in the market is a good one."
+    },
+    {
+      "day": 7,
+      "status": "upcoming",
+      "title": "Flood — Prices Crash",
+      "concept": "Percentage Decrease",
+      "unlock": "Market Crash Event",
+      "preview": "Floods hit Tuensang! Rice oversupply. Prices crash 25%. Calculate your losses.",
+      "story": "",
+      "problem": "",
+      "hint": "",
+      "teaser": ""
+    },
+    {
+      "day": 8,
+      "status": "upcoming",
+      "title": "The Trading Stall Opens",
+      "concept": "CP, SP, Profit and Loss",
+      "unlock": "Trading Stall",
+      "preview": "For the first time, families can buy and sell goods. The real market begins.",
+      "story": "",
+      "problem": "",
+      "hint": "",
+      "teaser": ""
+    }
+  ]
+}
